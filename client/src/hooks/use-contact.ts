@@ -7,8 +7,8 @@ export function useContact() {
 
   return useMutation({
     mutationFn: async (data: ContactInput) => {
-      const res = await fetch(api.contact.submit.path, {
-        method: api.contact.submit.method,
+      const res = await fetch("/api/contact.php", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });

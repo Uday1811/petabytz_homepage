@@ -7,8 +7,8 @@ export function useNewsletter() {
 
   return useMutation({
     mutationFn: async (data: SubscribeInput) => {
-      const res = await fetch(api.newsletter.subscribe.path, {
-        method: api.newsletter.subscribe.method,
+      const res = await fetch("/api/newsletter.php", {
+        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
       });
