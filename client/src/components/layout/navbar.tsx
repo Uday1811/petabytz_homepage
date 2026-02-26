@@ -27,26 +27,27 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg group-hover:shadow-primary/50 transition-all duration-300">
-            <span className="text-white font-bold text-lg leading-none">P</span>
+          <div className="h-10 px-3 rounded-lg bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300">
+            <img 
+              src="https://petabytz.com/images/logo/logo.png" 
+              alt="PetaBytz" 
+              className="h-7 w-auto object-contain"
+            />
           </div>
-          <span className="font-display font-bold text-xl tracking-wide group-hover:text-primary transition-colors">
-            PetaBytz
-          </span>
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Services</a>
-          <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">About Us</a>
-          <a href="#trending" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Solutions</a>
-          <a href="#case-studies" className="text-sm font-medium text-muted-foreground hover:text-white transition-colors">Insights</a>
+          <a href="#services" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Services</a>
+          <a href="#about" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">About Us</a>
+          <a href="#trending" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Solutions</a>
+          <a href="#case-studies" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">Insights</a>
         </nav>
 
         {/* Actions */}
         <div className="hidden md:flex items-center gap-4">
           <ContactModal subject="Demo Request">
-            <Button className="bg-white/5 hover:bg-white/10 text-white border border-white/10 backdrop-blur-sm shadow-[0_0_15px_-5px_rgba(255,255,255,0.1)] hover:shadow-[0_0_20px_-5px_rgba(255,255,255,0.2)] transition-all duration-300">
+            <Button className="bg-primary text-primary-foreground shadow-md transition-all duration-300">
               Request Demo
             </Button>
           </ContactModal>
@@ -54,7 +55,7 @@ export function Navbar() {
 
         {/* Mobile Menu Toggle */}
         <button 
-          className="md:hidden p-2 text-muted-foreground hover:text-white transition-colors"
+          className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
