@@ -71,8 +71,8 @@ export function Hero() {
 
         {/* Stats / Trust metrics */}
         <motion.div 
-          initial={{ opacity: 0, py: 20 }}
-          animate={{ opacity: 1, py: 0 }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5 }}
           className="mt-20 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8"
         >
