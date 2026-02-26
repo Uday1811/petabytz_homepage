@@ -2,15 +2,24 @@ import { db } from "./db";
 import {
   newsletterSubscribers,
   contactMessages,
+  blogs,
+  caseStudies,
+  useCases,
   type InsertNewsletter,
   type NewsletterSubscriber,
   type InsertContact,
-  type ContactMessage
+  type ContactMessage,
+  type Blog,
+  type CaseStudy,
+  type UseCase
 } from "@shared/schema";
 
 export interface IStorage {
   subscribeNewsletter(subscriber: InsertNewsletter): Promise<NewsletterSubscriber>;
   submitContactMessage(message: InsertContact): Promise<ContactMessage>;
+  getBlogs(): Promise<Blog[]>;
+  getCaseStudies(): Promise<CaseStudy[]>;
+  getUseCases(): Promise<UseCase[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -26,6 +35,18 @@ export class DatabaseStorage implements IStorage {
       .values(message)
       .returning();
     return created;
+  }
+
+  async getBlogs(): Promise<Blog[]> {
+    return await db.select().from(blogs).orderBy(blogs.createdAt);
+  }
+
+  async getCaseStudies(): Promise<CaseStudy[]> {
+    return await db.select().from(caseStudies).orderBy(caseStudies.createdAt);
+  }
+
+  async getUseCases(): Promise<UseCase[]> {
+    return await db.select().from(useCases).orderBy(useCases.createdAt);
   }
 }
 

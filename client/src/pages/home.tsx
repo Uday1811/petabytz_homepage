@@ -4,6 +4,9 @@ import { Hero } from "@/components/sections/hero";
 import { Categories } from "@/components/sections/categories";
 import { About } from "@/components/sections/about";
 import { Trending } from "@/components/sections/trending";
+import { Blogs } from "@/components/sections/blogs";
+import { CaseStudies } from "@/components/sections/case-studies";
+import { UseCases } from "@/components/sections/use-cases";
 import { motion, useScroll, useSpring } from "framer-motion";
 
 export default function Home() {
@@ -29,6 +32,9 @@ export default function Home() {
         <Categories />
         <About />
         <Trending />
+        <Blogs />
+        <CaseStudies />
+        <UseCases />
         
         {/* Call to Action Banner */}
         <section className="py-20 relative overflow-hidden">

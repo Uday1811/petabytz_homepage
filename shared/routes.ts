@@ -1,10 +1,13 @@
 import { z } from "zod";
-import { insertNewsletterSchema, insertContactSchema, newsletterSubscribers, contactMessages } from "./schema";
+import { insertNewsletterSchema, insertContactSchema, newsletterSubscribers, contactMessages, blogs, caseStudies, useCases } from "./schema";
 
 export const errorSchemas = {
   validation: z.object({
     message: z.string(),
     field: z.string().optional(),
+  }),
+  notFound: z.object({
+    message: z.string(),
   }),
   internal: z.object({
     message: z.string(),
@@ -31,6 +34,33 @@ export const api = {
       responses: {
         201: z.custom<typeof contactMessages.$inferSelect>(),
         400: errorSchemas.validation,
+      },
+    },
+  },
+  blogs: {
+    list: {
+      method: "GET" as const,
+      path: "/api/blogs" as const,
+      responses: {
+        200: z.array(z.custom<typeof blogs.$inferSelect>()),
+      },
+    },
+  },
+  caseStudies: {
+    list: {
+      method: "GET" as const,
+      path: "/api/case-studies" as const,
+      responses: {
+        200: z.array(z.custom<typeof caseStudies.$inferSelect>()),
+      },
+    },
+  },
+  useCases: {
+    list: {
+      method: "GET" as const,
+      path: "/api/use-cases" as const,
+      responses: {
+        200: z.array(z.custom<typeof useCases.$inferSelect>()),
       },
     },
   },
