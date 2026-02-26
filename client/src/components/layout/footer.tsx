@@ -18,23 +18,21 @@ export function Footer() {
   };
 
   return (
-    <footer className="bg-card border-t border-white/5 pt-20 pb-10 relative overflow-hidden">
+    <footer className="bg-slate-100 border-t border-slate-200 pt-20 pb-10 relative overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-primary/10 blur-[100px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
+
           {/* Company Info */}
           <div className="space-y-6">
             <div className="flex items-center gap-2">
-              <div className="h-10 px-3 rounded-lg bg-white flex items-center justify-center shadow-md">
-                <img 
-                  src="https://petabytz.com/images/logo/logo.png" 
-                  alt="PetaBytz" 
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
+              <img
+                src="https://petabytz.com/images/logo/logo.png"
+                alt="PetaBytz"
+                className="h-12 w-auto object-contain"
+              />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Elevating businesses globally with advanced cloud transformations, AI integration, and robust managed services.
@@ -81,9 +79,9 @@ export function Footer() {
               Subscribe to our newsletter for the latest tech insights.
             </p>
             <form onSubmit={handleSubscribe} className="flex gap-2">
-              <Input 
-                type="email" 
-                placeholder="Email address" 
+              <Input
+                type="email"
+                placeholder="Email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

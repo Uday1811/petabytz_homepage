@@ -50,4 +50,58 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-export const storage = new DatabaseStorage();
+export class MemStorage implements IStorage {
+  private subscribers: Map<number, NewsletterSubscriber>;
+  private contactMessages: Map<number, ContactMessage>;
+  private blogs: Blog[];
+  private studies: CaseStudy[];
+  private cases: UseCase[];
+  private currentId: number;
+
+  constructor() {
+    this.subscribers = new Map();
+    this.contactMessages = new Map();
+    this.blogs = [];
+    this.studies = [];
+    this.cases = [];
+    this.currentId = 1;
+  }
+
+  async subscribeNewsletter(subscriber: InsertNewsletter): Promise<NewsletterSubscriber> {
+    const id = this.currentId++;
+    const newSubscriber: NewsletterSubscriber = { ...subscriber, id, createdAt: new Date() };
+    this.subscribers.set(id, newSubscriber);
+    return newSubscriber;
+  }
+
+  async submitContactMessage(message: InsertContact): Promise<ContactMessage> {
+    const id = this.currentId++;
+    const newMessage: ContactMessage = {
+      ...message,
+      id,
+      createdAt: new Date(),
+      formValue: message.formValue ?? null
+    };
+    this.contactMessages.set(id, newMessage);
+    return newMessage;
+  }
+
+  async getBlogs(): Promise<Blog[]> {
+    return this.blogs;
+  }
+
+  async getCaseStudies(): Promise<CaseStudy[]> {
+    return this.studies;
+  }
+
+  async getUseCases(): Promise<UseCase[]> {
+    return this.cases;
+  }
+
+  // Adding methods for seeding in MemStorage
+  async seedBlogs(data: Blog[]) { this.blogs = data; }
+  async seedCaseStudies(data: CaseStudy[]) { this.studies = data; }
+  async seedUseCases(data: UseCase[]) { this.cases = data; }
+}
+
+export const storage = process.env.DATABASE_URL ? new DatabaseStorage() : new MemStorage();

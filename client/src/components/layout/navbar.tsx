@@ -17,23 +17,20 @@ export function Navbar() {
   }, []);
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "py-3 bg-background/80 backdrop-blur-lg border-b border-white/5 shadow-lg" 
-          : "py-5 bg-transparent"
-      }`}
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+          ? "py-3 bg-slate-100/95 backdrop-blur-md shadow-md border-b border-slate-200"
+          : "py-5 bg-slate-100/90 border-b border-slate-200"
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-          <div className="h-10 px-3 rounded-lg bg-white flex items-center justify-center shadow-sm group-hover:shadow-md transition-all duration-300">
-            <img 
-              src="https://petabytz.com/images/logo/logo.png" 
-              alt="PetaBytz" 
-              className="h-7 w-auto object-contain"
-            />
-          </div>
+          <img
+            src="https://petabytz.com/images/logo/logo.png"
+            alt="PetaBytz"
+            className="h-12 w-auto object-contain transition-all duration-300 group-hover:opacity-80"
+          />
         </Link>
 
         {/* Desktop Nav */}
@@ -54,7 +51,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <button 
+        <button
           className="md:hidden p-2 text-muted-foreground hover:text-primary transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >

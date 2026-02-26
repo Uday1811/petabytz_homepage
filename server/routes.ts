@@ -1,6 +1,6 @@
 import type { Express } from "express";
 import type { Server } from "http";
-import { storage } from "./storage";
+import { storage, MemStorage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import { db } from "./db";
@@ -12,7 +12,7 @@ async function seedDatabase() {
   const existingUseCases = await storage.getUseCases();
 
   if (existingBlogs.length === 0) {
-    await db.insert(blogs).values([
+    const blogData = [
       {
         title: "Accelerating Cloud Migration with AI-Driven Automation",
         excerpt: "Discover how PetaBytz leveraged AI and machine learning to streamline cloud migration for enterprise clients, reducing downtime by 80%.",
@@ -31,11 +31,17 @@ async function seedDatabase() {
         imageUrl: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop",
         slug: "data-center-modernization-2026",
       },
-    ]);
+    ];
+
+    if (process.env.DATABASE_URL) {
+      await db.insert(blogs).values(blogData);
+    } else if (storage instanceof MemStorage) {
+      await storage.seedBlogs(blogData as any);
+    }
   }
 
   if (existingCaseStudies.length === 0) {
-    await db.insert(caseStudies).values([
+    const caseStudyData = [
       {
         title: "Global Financial Services Firm: Multi-Cloud Transformation",
         client: "Fortune 500 Financial Services",
@@ -60,11 +66,17 @@ async function seedDatabase() {
         imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&auto=format&fit=crop",
         slug: "ecommerce-l1-support-scale",
       },
-    ]);
+    ];
+
+    if (process.env.DATABASE_URL) {
+      await db.insert(caseStudies).values(caseStudyData);
+    } else if (storage instanceof MemStorage) {
+      await storage.seedCaseStudies(caseStudyData as any);
+    }
   }
 
   if (existingUseCases.length === 0) {
-    await db.insert(useCases).values([
+    const useCaseData = [
       {
         title: "AI-Powered Incident Management",
         category: "AI Solutions",
@@ -86,7 +98,13 @@ async function seedDatabase() {
         imageUrl: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=800&auto=format&fit=crop",
         slug: "zero-touch-deployment",
       },
-    ]);
+    ];
+
+    if (process.env.DATABASE_URL) {
+      await db.insert(useCases).values(useCaseData);
+    } else if (storage instanceof MemStorage) {
+      await storage.seedUseCases(useCaseData as any);
+    }
   }
 }
 
