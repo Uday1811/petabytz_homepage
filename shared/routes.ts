@@ -18,7 +18,7 @@ export const api = {
   newsletter: {
     subscribe: {
       method: "POST" as const,
-      path: "/api/newsletter/subscribe" as const,
+      path: "/api/newsletter.php" as const,
       input: insertNewsletterSchema,
       responses: {
         201: z.custom<typeof newsletterSubscribers.$inferSelect>(),
@@ -29,7 +29,7 @@ export const api = {
   contact: {
     submit: {
       method: "POST" as const,
-      path: "/api/contact" as const,
+      path: "/api/contact.php" as const,
       input: insertContactSchema,
       responses: {
         201: z.custom<typeof contactMessages.$inferSelect>(),
@@ -40,7 +40,7 @@ export const api = {
   blogs: {
     list: {
       method: "GET" as const,
-      path: "/api/blogs" as const,
+      path: "/api/blogs.php" as const,
       responses: {
         200: z.array(z.custom<typeof blogs.$inferSelect>()),
       },
@@ -49,7 +49,7 @@ export const api = {
   caseStudies: {
     list: {
       method: "GET" as const,
-      path: "/api/case-studies" as const,
+      path: "/api/case-studies.php" as const,
       responses: {
         200: z.array(z.custom<typeof caseStudies.$inferSelect>()),
       },
@@ -58,7 +58,7 @@ export const api = {
   useCases: {
     list: {
       method: "GET" as const,
-      path: "/api/use-cases" as const,
+      path: "/api/use-cases.php" as const,
       responses: {
         200: z.array(z.custom<typeof useCases.$inferSelect>()),
       },

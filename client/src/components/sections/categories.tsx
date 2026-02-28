@@ -72,7 +72,7 @@ export function Categories() {
           </p>
         </div>
 
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -81,19 +81,19 @@ export function Categories() {
         >
           {categories.map((cat, index) => (
             <motion.div key={index} variants={itemVariants}>
-              <Card className="group relative overflow-hidden bg-card/50 border-white/5 hover:border-primary/50 transition-all duration-500 h-full">
+              <Card className="group relative overflow-hidden bg-white hover:border-primary/50 transition-all duration-500 h-full border-border">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardContent className="p-8 relative z-10 flex flex-col h-full">
                   <div className={`w-14 h-14 rounded-xl flex items-center justify-center mb-6 ${cat.bg}`}>
                     <cat.icon className={`w-7 h-7 ${cat.color}`} />
                   </div>
-                  <h4 className="text-xl font-display font-semibold text-white mb-3 group-hover:text-primary transition-colors">
+                  <h4 className="text-xl font-display font-semibold text-foreground mb-3 group-hover:text-primary transition-colors">
                     {cat.title}
                   </h4>
                   <p className="text-muted-foreground text-sm mb-6 flex-grow">
                     {cat.description}
                   </p>
-                  <div className="flex items-center text-sm font-medium text-white/50 group-hover:text-primary transition-colors mt-auto">
+                  <div className="flex items-center text-sm font-medium text-muted-foreground group-hover:text-primary transition-colors mt-auto">
                     Learn more <ArrowUpRight className="ml-1 w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                   </div>
                 </CardContent>

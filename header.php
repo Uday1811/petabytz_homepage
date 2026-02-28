@@ -10,8 +10,8 @@
     <link rel="icon" href="/images/fav.png" type="image/gif" sizes="16x16">
 
     <!-- Production Assets from Vite Build -->
-    <link rel="stylesheet" crossorigin href="/assets/index-DyM8voPT.css">
-    <script type="module" crossorigin src="/assets/index-CytGeL5R.js"></script>
+    <link rel="stylesheet" crossorigin href="assets/index-DyM8voPT.css">
+    <script type="module" crossorigin src="assets/index-BOs3fFX6.js"></script>
 
     <!-- Google Tag Manager -->
     <script>(function (w, d, s, l, i) {
